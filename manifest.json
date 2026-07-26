@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "双语视频字幕 (英→中)",
+  "short_name": "双语字幕",
+  "version": "0.1.0",
+  "description": "实时识别网页视频里的英文语音，生成中英双语悬浮字幕，可导出 SRT。为 Objective Personality 等无字幕英文课程优化。",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "tabCapture",
+    "offscreen",
+    "storage",
+    "activeTab",
+    "tabs"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "双语字幕 (英→中)"
+  },
+  "options_page": "src/options/options.html",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "all_frames": true,
+      "js": ["src/content/overlay.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

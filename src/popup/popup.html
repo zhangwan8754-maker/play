@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>双语字幕</title>
+  </head>
+  <body>
+    <header>
+      <h1>双语字幕 <small>英 → 中</small></h1>
+      <div id="status" class="status idle"><span class="dot"></span><span id="statusText">未开始</span></div>
+    </header>
+
+    <div id="error" class="error" hidden></div>
+
+    <button id="toggle" class="primary">开始识别当前标签页</button>
+
+    <div class="meter"><div id="level"></div></div>
+    <p class="meta"><span id="meta">在有声音的视频页面上点开始，字幕会浮在页面上。</span></p>
+
+    <section class="row">
+      <label>显示</label>
+      <div class="seg" id="mode">
+        <button data-v="both">双语</button>
+        <button data-v="zh">中文</button>
+        <button data-v="en">英文</button>
+      </div>
+    </section>
+
+    <section class="row">
+      <label>字号</label>
+      <input type="range" id="fontSize" min="14" max="72" step="2" />
+      <span id="fontSizeVal" class="val"></span>
+    </section>
+
+    <section class="row">
+      <label>翻译</label>
+      <select id="translator">
+        <option value="anthropic">Claude</option>
+        <option value="openai">OpenAI 兼容</option>
+        <option value="deepl">DeepL</option>
+        <option value="chrome">Chrome 内置（端侧免费）</option>
+      </select>
+    </section>
+
+    <div class="preview" id="preview"></div>
+
+    <footer>
+      <button id="clear" class="link">清空</button>
+      <button id="srt" class="link">导出 SRT</button>
+      <button id="txt" class="link">导出双语文本</button>
+      <button id="options" class="link">设置</button>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
