@@ -21,6 +21,26 @@ export const ASR_PRESETS = {
   },
 };
 
+/** OpenAI 兼容翻译服务的快捷预设，选中后自动填地址和模型。 */
+export const CHAT_PRESETS = {
+  custom: { label: '自定义', baseUrl: '', model: '' },
+  deepseek: {
+    label: 'DeepSeek（便宜，中文好）',
+    baseUrl: 'https://api.deepseek.com/v1',
+    model: 'deepseek-chat',
+  },
+  openai: {
+    label: 'OpenAI',
+    baseUrl: 'https://api.openai.com/v1',
+    model: 'gpt-4o-mini',
+  },
+  siliconflow: {
+    label: '硅基流动 SiliconFlow',
+    baseUrl: 'https://api.siliconflow.cn/v1',
+    model: 'deepseek-ai/DeepSeek-V3',
+  },
+};
+
 export const DEFAULTS = {
   // ── 语音识别（ASR）────────────────────────────────
   asrPreset: 'groq',
@@ -38,8 +58,9 @@ export const DEFAULTS = {
   anthropicModel: 'claude-opus-5',
   anthropicBaseUrl: 'https://api.anthropic.com',
 
-  openaiBaseUrl: 'https://api.openai.com/v1',
-  openaiModel: 'gpt-4o-mini',
+  openaiPreset: 'deepseek',
+  openaiBaseUrl: CHAT_PRESETS.deepseek.baseUrl,
+  openaiModel: CHAT_PRESETS.deepseek.model,
   openaiApiKey: '',
 
   deeplApiKey: '',

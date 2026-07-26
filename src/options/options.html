@@ -53,7 +53,7 @@
           <label>翻译方式</label>
           <select id="translator">
             <option value="anthropic">Claude（术语最稳，推荐）</option>
-            <option value="openai">OpenAI 兼容接口</option>
+            <option value="openai">DeepSeek / OpenAI 兼容接口（性价比高）</option>
             <option value="deepl">DeepL</option>
             <option value="chrome">Chrome 内置端侧翻译（免费、无需 Key）</option>
           </select>
@@ -66,9 +66,18 @@
         </div>
 
         <div class="sub" data-for="openai">
+          <div class="field">
+            <label>快捷预设</label>
+            <select id="openaiPreset"></select>
+            <span class="hint">选一个会自动填好地址和模型，只剩 Key 要粘。</span>
+          </div>
           <div class="field"><label>接口地址</label><input id="openaiBaseUrl" placeholder="https://api.openai.com/v1" /></div>
           <div class="field"><label>模型</label><input id="openaiModel" placeholder="gpt-4o-mini" /></div>
           <div class="field"><label>API Key</label><input id="openaiApiKey" type="password" /></div>
+          <p class="tip">
+            DeepSeek 性价比很高，而且术语表这段提示词每句都一样，会命中它的上下文缓存，
+            实际花费比按整段算便宜不少。任何别的 OpenAI 兼容中转也可以，选「自定义」自己填。
+          </p>
         </div>
 
         <div class="sub" data-for="deepl">

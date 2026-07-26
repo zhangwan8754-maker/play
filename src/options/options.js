@@ -1,4 +1,4 @@
-import { getSettings, setSettings, DEFAULTS, ASR_PRESETS } from '../common/store.js';
+import { getSettings, setSettings, DEFAULTS, ASR_PRESETS, CHAT_PRESETS } from '../common/store.js';
 import { toSrt, toBilingualText, download } from '../common/export.js';
 
 const $ = (id) => document.getElementById(id);
@@ -15,16 +15,22 @@ const NUMBER_FIELDS = [
   'fontSize', 'opacity', 'maxWidth', 'keepLines',
 ];
 const BOOL_FIELDS = ['translateEnabled', 'useGlossary', 'lockPosition'];
-const SELECT_FIELDS = ['translator', 'displayMode', 'asrPreset'];
+const SELECT_FIELDS = ['translator', 'displayMode', 'asrPreset', 'openaiPreset'];
 
-async function init() {
-  const presetSelect = $('asrPreset');
-  for (const [key, p] of Object.entries(ASR_PRESETS)) {
+function fillPresets(selectId, presets) {
+  const el = $(selectId);
+  for (const [key, p] of Object.entries(presets)) {
     const opt = document.createElement('option');
     opt.value = key;
     opt.textContent = p.label;
-    presetSelect.appendChild(opt);
+    el.appendChild(opt);
   }
+  return el;
+}
+
+async function init() {
+  const presetSelect = fillPresets('asrPreset', ASR_PRESETS);
+  const chatPreset = fillPresets('openaiPreset', CHAT_PRESETS);
 
   const s = await getSettings();
   for (const f of [...TEXT_FIELDS, ...SELECT_FIELDS]) if ($(f)) $(f).value = s[f] ?? '';
@@ -39,6 +45,14 @@ async function init() {
     if (p && p.baseUrl) {
       $('asrBaseUrl').value = p.baseUrl;
       $('asrModel').value = p.model;
+    }
+  });
+
+  chatPreset.addEventListener('change', () => {
+    const p = CHAT_PRESETS[chatPreset.value];
+    if (p && p.baseUrl) {
+      $('openaiBaseUrl').value = p.baseUrl;
+      $('openaiModel').value = p.model;
     }
   });
 

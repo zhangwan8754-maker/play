@@ -48,11 +48,14 @@
 | 方式 | 需要 Key | 质量 | 说明 |
 |---|---|---|---|
 | **Claude**（默认） | 要 | 最好 | 会严格遵守术语表，长句和口语处理得最自然。Key 在 <https://console.anthropic.com/> 申请 |
-| OpenAI 兼容 | 要 | 好 | 任何 `/chat/completions` 接口，包括国内中转 |
+| **DeepSeek / OpenAI 兼容** | 要 | 好 | 性价比最高。面板里有 DeepSeek / OpenAI / 硅基流动 快捷预设，选完只需粘 Key |
 | DeepL | 要 | 好 | 但**不认术语表**，OP 行话会被直译 |
 | Chrome 内置端侧翻译 | 不要 | 一般 | 完全免费、不联网、Chrome 138+。同样不认术语表 |
 
-想先零成本试试，就选 Chrome 内置；正式看课建议用 Claude。
+想先零成本试试，就选 Chrome 内置；想省钱又要质量选 DeepSeek；要最好的术语一致性选 Claude。
+
+> 注意：**语音识别和翻译是两件事**。DeepSeek 只提供文本模型，没有语音转写接口，
+> 所以即使翻译用 DeepSeek，「1. 语音识别」那一栏还是得填 Groq（免费）或别的 whisper 服务。
 
 ---
 
